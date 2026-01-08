@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق AKKAR - عقارات دمشق وريفها</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* الترويسة */
+        header {
+            background: linear-gradient(135deg, #1a3446 0%, #0d2536 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(25,135,90,0.05)"/></svg>');
+            background-size: cover;
+            pointer-events: none;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            background: linear-gradient(135deg, #19875a, #1a9c6b);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(25, 135, 90, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(10deg) scale(1.05);
+        }
+        
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            opacity: 0.9;
+            color: #e0e0e0;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            background: linear-gradient(to right, #19875a, #147449);
+            padding: 12px 22px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(25, 135, 90, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-info a::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: right 0.6s;
+        }
+        
+        .contact-info a:hover::after {
+            right: 100%;
+        }
+        
+        .contact-info a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(25, 135, 90, 0.4);
+        }
+        
+        /* قسم الهيرو */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #eef7f2 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(25,135,90,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(26,52,70,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            color: #1a3446;
+            margin-bottom: 25px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 19px;
+            color: #555;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .highlight {
+            color: #19875a;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 0;
+            width: 100%;
+            height: 6px;
+            background-color: rgba(25, 135, 90, 0.2);
+            z-index: -1;
+            border-radius: 3px;
+        }
+        
+        /* قسم التحميل */
+        .download-section {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(to right, #1a3446, #0d2536);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(25,135,90,0.1) 0%, transparent 70%);
+            animation: pulse 8s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background: linear-gradient(135deg, #19875a, #1a9c6b);
+            color: white;
+            padding: 22px 45px;
+            font-size: 26px;
+            font-weight: 800;
+            border-radius: 70px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(25, 135, 90, 0.3);
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+            border: none;
+            cursor: pointer;
+            letter-spacing: -0.5px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-7px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(25, 135, 90, 0.5);
+            background: linear-gradient(135deg, #1a9c6b, #1bb579);
+        }
+        
+        .download-btn i {
+            font-size: 34px;
+        }
+        
+        .download-note {
+            color: #e0e0e0;
+            font-size: 17px;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* إشعار تحميل APK */
+        .apk-notice {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .apk-notice h4 {
+            color: #fff;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .apk-notice p {
+            color: #e0e0e0;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .version-info {
+            display: inline-block;
+            background: rgba(25, 135, 90, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        /* ميزات التطبيق */
+        .features {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #1a3446;
+            margin-bottom: 60px;
+            font-weight: 800;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, #19875a, #1a9c6b);
+            bottom: -18px;
+            right: 50%;
+            transform: translateX(50%);
+            border-radius: 5px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+        
+        .feature-card {
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 35px 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(25, 135, 90, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #19875a, #1a9c6b);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #e9f7f1 0%, #d1e8df 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(25, 135, 90, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .feature-icon i {
+            font-size: 34px;
+            color: #19875a;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            color: #1a3446;
+            margin-bottom: 18px;
+            font-weight: 700;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        /* مناطق التغطية */
+        .coverage {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f7f2 0%, #e8f4ee 100%);
+        }
+        
+        .coverage-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .coverage-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 0 auto;
+        }
+        
+        .city {
+            background: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+            font-weight: 700;
+            color: #1a3446;
+            border: 2px solid rgba(25, 135, 90, 0.2);
+            transition: all 0.4s ease;
+            font-size: 17px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .city::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #19875a, #1a9c6b);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+            z-index: 0;
+        }
+        
+        .city span {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .city:hover {
+            color: white;
+            border-color: #19875a;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(25, 135, 90, 0.2);
+        }
+        
+        .city:hover::before {
+            transform: scaleX(1);
+        }
+        
+        /* الفوتر */
+        footer {
+            background-color: #0d1a26;
+            color: #ccc;
+            padding: 70px 0 25px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #19875a, #1a9c6b);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .footer-logo h3 {
+            color: white;
+            font-size: 26px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .footer-logo h3 i {
+            color: #19875a;
+            background: rgba(25, 135, 90, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+        }
+        
+        .footer-logo p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+        
+        .developer-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .developer-info h4 {
+            color: white;
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .developer-info h4 i {
+            color: #19875a;
+        }
+        
+        .developer-info p {
+            color: #aaa;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .developer-info a {
+            color: #4da6ff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .developer-info a:hover {
+            color: #19875a;
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #1a2a3a;
+            color: #888;
+            font-size: 15px;
+        }
+        
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 25px;
+                text-align: center;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 17px;
+            }
+            
+            .download-btn {
+                font-size: 22px;
+                padding: 20px 35px;
+            }
+            
+            .section-title {
+                font-size: 30px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .feature-card {
+                padding: 30px 25px;
+            }
+        }
+        
+        /* تحسينات إضافية */
+        .app-showcase {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .phone-mockup {
+            width: 280px;
+            height: 500px;
+            background: linear-gradient(135deg, #1a3446, #0d2536);
+            border-radius: 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            padding: 20px 15px;
+            border: 12px solid #111;
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #eef7f2, #f8f9fa);
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .app-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a3446;
+            margin-bottom: 10px;
+        }
+        
+        .app-tagline {
+            color: #19875a;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .app-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            width: 100%;
+            padding: 10px 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .app-feature i {
+            color: #19875a;
+        }
+        
+        .feature-text {
+            font-size: 14px;
+            color: #333;
+        }
+        
+        /* رزمة التغطية */
+        .coverage-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #19875a, #1a9c6b);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-top: 15px;
+            box-shadow: 0 4px 12px rgba(25, 135, 90, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- الترويسة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>تطبيق AKKAR</h1>
+                        <p>عقارات دمشق وريفها بين يديك</p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الهيرو -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>العقار المناسب في <span class="highlight">دمشق وريفها</span> أصبح أسهل</h2>
+                <p>تطبيق <span class="highlight">AKKAR</span> هو الحل الأمثل للعقارات في دمشق وريف دمشق. نربطك بأفضل العروض العقارية في المنطقة سواء كنت تبحث عن شقة للإيجار، منزل للشراء، أو أرض للاستثمار.</p>
+                
+                <div class="app-showcase">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="app-name">AKKAR</div>
+                            <div class="app-tagline">عقارات دمشق وريفها</div>
+                            <div class="app-feature">
+                                <i class="fas fa-search"></i>
+                                <div class="feature-text">بحث سريع ودقيق</div>
+                            </div>
+                            <div class="app-feature">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div class="feature-text">خرائط تفاعلية</div>
+                            </div>
+                            <div class="app-feature">
+                                <i class="fas fa-images"></i>
+                                <div class="feature-text">صور عالية الجودة</div>
+                            </div>
+                            <div class="app-feature">
+                                <i class="fas fa-comment"></i>
+                                <div class="feature-text">اتصال مباشر</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التحميل -->
+    <section class="download-section">
+        <div class="container">
+            <a href="AKKAR 1.1.0 .apk" class="download-btn" download="AKKAR_1.1.0.apk">
+                <i class="fas fa-download"></i>
+                <span>حمّل التطبيق الآن مجاناً</span>
+            </a>
+            
+            <div class="apk-notice">
+                <h4><i class="fas fa-mobile-alt"></i> تحميل مباشر لتطبيق AKKAR</h4>
+                <p>انقر على الزر أعلاه لتحميل التطبيق مباشرةً على هاتفك الأندرويد</p>
+                <p>بعد التحميل، افتح الملف وقم بتثبيت التطبيق</p>
+                <div class="version-info">الإصدار 1.1.0 - حجم الملف: ~15 ميجابايت</div>
+            </div>
+            
+            <p class="download-note">تطبيق AKKAR متوفر حالياً للتحميل المباشر على أجهزة الأندرويد. سيصدر قريباً على متجري جوجل بلاي وآب ستور.</p>
+        </div>
+    </section>
+
+    <!-- ميزات التطبيق -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">لماذا تختار تطبيق AKKAR؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>مخصص لدمشق وريفها</h3>
+                    <p>نركز على منطقتي دمشق وريف دمشق فقط، مما يضمن لك عروضاً أكثر دقة وملاءمة لاحتياجاتك في المنطقة.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search-location"></i>
+                    </div>
+                    <h3>بحث ذكي</h3>
+                    <p>ابحث حسب المنطقة، السعر، المساحة، والعديد من الفلاتر الأخرى للعثور على العقار المناسب بسرعة.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>خرائط تفاعلية</h3>
+                    <p>شاهد موقع العقار على خريطة تفاعلية مع تحديد المناطق الحيوية والمقاربة من الخدمات.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <h3>معرض صور متكامل</h3>
+                    <p>تصفح صوراً عالية الجودة للعقار من الداخل والخارج لتكوين صورة واضحة قبل الزيارة.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comment-alt"></i>
+                    </div>
+                    <h3>تواصل مباشر</h3>
+                    <p>تواصل مع المعلن مباشرة عبر الهاتف أو الرسائل النصية لترتيب موعد الزيارة أو الحصول على تفاصيل أكثر.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>آمن وموثوق</h3>
+                    <p>جميع الإعلانات تخضع للمراجعة والتحقق لضمان مصداقية المعلومات وجدية العروض.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- مناطق التغطية -->
+    <section class="coverage">
+        <div class="container">
+            <div class="coverage-container">
+                <h2 class="section-title">نغطي هذه المناطق</h2>
+                <div class="coverage-list">
+                    <div class="city"><span>دمشق</span></div>
+                    <div class="city"><span>المزة</span></div>
+                    <div class="city"><span>كفرسوسة</span></div>
+                    <div class="city"><span>القدم</span></div>
+                    <div class="city"><span>برزة</span></div>
+                    <div class="city"><span>التضامن</span></div>
+                    <div class="city"><span>دمر</span></div>
+                    <div class="city"><span>القابون</span></div>
+                    <div class="city"><span>الروضة</span></div>
+                    <div class="city"><span>الميدان</span></div>
+                    <div class="city"><span>جوبر</span></div>
+                    <div class="city"><span>حرستا</span></div>
+                    <div class="city"><span>دوما</span></div>
+                    <div class="city"><span>داريا</span></div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <div class="coverage-badge">وغيرها من مناطق ريف دمشق</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3><i class="fas fa-home"></i> تطبيق AKKAR</h3>
+                    <p>المنصة العقارية المتخصصة في دمشق وريف دمشق. نسعى لتوفير تجربة سهلة وسريعة للعثور على العقار المناسب في المنطقة.</p>
+                    <p style="margin-top: 15px; color: #19875a; font-weight: 600;">نعمل حالياً في دمشق وريف دمشق فقط</p>
+                </div>
+                
+                <div class="developer-info">
+                    <h4><i class="fas fa-code"></i> الشركة المطورة</h4>
+                    <p>تم تطوير هذا التطبيق بواسطة شركة <strong>Craft Coding</strong> المتخصصة في تطوير التطبيقات والمواقع الإلكترونية.</p>
+                    
+                    <p>موقع الشركة: <a href="https://craftcoding-arch.github.io/Craft-Coding-.Arch/">CraftCoding.com</a> </p>
+                </div>
+                <div class="contact-info">
+                    <a href="https://wa.me/963994817003" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>+963 994 817 003</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 تطبيق AKKAR - تطوير Craft Coding</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // إضافة تأثير عند التمرير
+        document.addEventListener('DOMContentLoaded', function() {
+            const downloadBtn = document.querySelector('.download-btn');
+            
+            // إضافة تأثير عند النقر على زر التحميل
+            downloadBtn.addEventListener('click', function(e) {
+                // لا نقوم بإلغاء الحدث الافتراضي لأننا نريد تحميل الملف مباشرة
+                // نضيف تأثير مرئي فقط
+                const btn = e.currentTarget;
+                const originalHTML = btn.innerHTML;
+                
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>جاري التحميل...</span>';
+                btn.style.pointerEvents = 'none';
+                
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fas fa-check"></i><span>تم بدء التحميل!</span>';
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.style.pointerEvents = 'auto';
+                    }, 2000);
+                }, 1500);
+            });
+            
+            // إضافة تأثيرات للبطاقات عند التمرير
+            const featureCards = document.querySelectorAll('.feature-card');
+            const cities = document.querySelectorAll('.city');
+            
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // تطبيق التأثير على بطاقات الميزات
+            featureCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                card.style.transitionDelay = (index % 3) * 0.2 + 's';
+                observer.observe(card);
+            });
+            
+            // تطبيق التأثير على أسماء المدن
+            cities.forEach((city, index) => {
+                city.style.opacity = '0';
+                city.style.transform = 'translateY(15px)';
+                city.style.transition = 'opacity 0.5s ease, transform 0.5s ease, background-color 0.4s ease, color 0.4s ease';
+                city.style.transitionDelay = (index % 7) * 0.1 + 's';
+                observer.observe(city);
+            });
+            
+            // تأثير للموقع بأكمله عند التحميل
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+            
+            // تأثير للزر الرئيسي
+            downloadBtn.addEventListener('mouseenter', function() {
+                this.querySelector('i').style.transform = 'translateY(-3px)';
+            });
+            
+            downloadBtn.addEventListener('mouseleave', function() {
+                this.querySelector('i').style.transform = 'translateY(0)';
+            });
+            
+            // إضافة رسالة توجيهية للتحميل
+            const apkNotice = document.querySelector('.apk-notice');
+            apkNotice.addEventListener('click', function() {
+                Swal.fire({
+                    title: 'كيفية تثبيت التطبيق',
+                    html: `
+                    <div style="text-align: right;">
+                        <p><strong>خطوات التثبيت:</strong></p>
+                        <ol style="text-align: right; padding-right: 20px;">
+                            <li>قم بتحميل ملف APK عن طريق الضغط على الزر الرئيسي</li>
+                            <li>اذهب إلى مجلد التنزيلات على هاتفك</li>
+                            <li>ابحث عن ملف "AKKAR_1.1.0.apk"</li>
+                            <li>اضغط عليه لتثبيت التطبيق</li>
+                            <li>قد تحتاج إلى تفعيل خيار "مصادر غير معروفة" في إعدادات الأمان</li>
+                        </ol>
+                    </div>
+                    `,
+                    icon: 'info',
+                    confirmButtonText: 'حسناً',
+                    confirmButtonColor: '#19875a'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
